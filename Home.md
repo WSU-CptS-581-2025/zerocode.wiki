@@ -751,8 +751,7 @@ e.g.
 
 Modify Output Log File Location
 ===
-When you have series of questions and answers to be validated, you can arrange them in a CSV format and drive a test.
-Which means, for a given scenario, you just need to write `one` scenario and multiple CSV rows of input/output data nicely arranged to validate the Chatbot APIs.
+The newly created "logback.properties" file includes a "logfile.location" property, allowing users to define a custom log file path instead of using a fixed location.  This enhancement provides greater flexibility by enabling logs to be stored in directories based on user preferences.  When the application initializes logging, it dynamically reads the "logfile.location" property.
 
 e.g.
 
