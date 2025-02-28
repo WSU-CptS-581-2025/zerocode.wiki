@@ -721,8 +721,7 @@ e.g.
 
 Exclude Environment from Tests
 ===
-When you have series of questions and answers to be validated, you can arrange them in a CSV format and drive a test.
-Which means, for a given scenario, you just need to write `one` scenario and multiple CSV rows of input/output data nicely arranged to validate the Chatbot APIs.
+The newly implemented feature allows each test step to include an "excludeEnvironment" property, specifying environments where the step should be skipped.  When a test runs, the system checks the current execution environment against the "excludeEnvironment" value.  If they match, that specific step in the test is bypassed.  This enhancement provides greater flexibility by allowing tests to adapt to different environments without requiring manual modifications.
 
 e.g.
 
