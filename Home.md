@@ -761,7 +761,9 @@ e.g.
 logfile.location=target/logs/zerocode-581-output.log
 
 ```
-
+```
+mvn clean install -Dtest="VerifyLogFile#testLogFile"
+```
 Upload Results to SFTP Location
 ===
 The system now supports configuring SFTP log storage, allowing users to specify an external server for log file storage.  Users can pass in their SFTP credentials (host, port, username, password) through this configuration file.  After test runs, the user has the option of adding @AfterClass which can be used to upload the test execution results.
