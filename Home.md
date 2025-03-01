@@ -761,6 +761,8 @@ e.g.
 logfile.location=target/logs/zerocode-581-output.log
 
 ```
+
+Running test to verify log file is in correct location
 ```
 mvn clean install -Dtest="VerifyLogFile#testLogFile"
 ```
