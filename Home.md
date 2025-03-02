@@ -827,9 +827,9 @@ The system now supports configuring SFTP log storage, allowing users to specify 
 
 e.g.
 
-```  properties
-              "config.properties"
-              --------------------------------
+```      properties
+              "config.properties
+---------------------------------------
 sftp.host=[Host Address]
 sftp.port=22
 sftp.user=[Username]
@@ -843,7 +843,6 @@ Running test that the log file was successfully uploaded
 mvn test -Dtest="VerifySftpUpload#verifyUpload"
 
 ```
-
 e.g.
 ```java
 public class VerifySftpUpload {
@@ -860,6 +859,17 @@ public class VerifySftpUpload {
     }
 }
 ```
+Example output when the logs are uploaded successfully
+```
+Uploading logs to SFTP...
+Connecting to SFTP server...
+Connected to SFTP. Uploading file...
+Log file successfully uploaded to SFTP: Uploads/zerocode-581-logs_V2.log
+SFTP session closed.
+TEST PASSED! File successfully uploaded to sftp.
+```
+
+
 
 Python DSL
 ===
