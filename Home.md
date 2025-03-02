@@ -727,10 +727,10 @@ e.g.
 
 ```
 "{
-    "scenarioName": "GIVEN- this 'verify_same_environment' step is to be excluded, WHEN- I invoke GET, THEN- the test step will not execute when the user passes 'Denv=ProductionTestCase' via command line",
+    "scenarioName": "GIVEN- this 'verify_exclude_environment' step is to be excluded, WHEN- I invoke GET, THEN- the test step WILL NOT execute when the user passes 'Denv=Production' via command line",
     "steps": [
         {
-            "name": "verify_same_environment",
+            "name": "verify_exclude_environment",
             "url": "/users/octocat",
             "method": "GET",
             "request": {
@@ -749,13 +749,52 @@ e.g.
 }
 ```
 
+Example running test from command line.
+```
+mvn test -Dtest="VerifySameEnvironmentTest#verifySameEnvironment" -Denv=Production
+
+```
+
+
+
+```
+"{
+    "scenarioName": "GIVEN- this 'verify_exclude_environment' step is to be excluded, WHEN- I invoke GET, THEN- the test step WILL execute when the user passes 'Denv=Development' via command line",
+    "steps": [
+        {
+            "name": "verify_exclude_environment",
+            "url": "/users/octocat",
+            "method": "GET",
+            "request": {
+            },
+            "verify": {
+                "status": 200,
+                "body": {
+                    "login" : "octocat",
+                    "id" : 583231,
+                    "type" : "User"
+                }
+            },
+            "excludeEnvironment": "Production"
+        }
+    ]
+}
+```
+
+Example running test from command line.
+```
+mvn test -Dtest="VerifySameEnvironmentTest#verifySameEnvironment" -Denv=Development
+
+```
+
+
 Modify Output Log File Location
 ===
 The newly created "logback.properties" file includes a "logfile.location" property, allowing users to define a custom log file path instead of using a fixed location.  This enhancement provides greater flexibility by enabling logs to be stored in directories based on user preferences.  When the application initializes logging, it dynamically reads the "logfile.location" property.
 
 e.g.
 
-```properties
+``` properties
               "logback.properties"
               --------------------------------
 logfile.location=target/logs/zerocode-581-output.log
@@ -764,15 +803,16 @@ logfile.location=target/logs/zerocode-581-output.log
 
 Running test to verify log file is in correct location
 ```
-mvn clean install -Dtest="VerifyLogFile#testLogFile"
+mvn test -Dtest="VerifyLogFile#verifyLogFile"
 ```
+
 Upload Results to SFTP Location
 ===
 The system now supports configuring SFTP log storage, allowing users to specify an external server for log file storage.  Users can pass in their SFTP credentials (host, port, username, password) through this configuration file.  After test runs, the user has the option of adding @AfterClass which can be used to upload the test execution results.
 
 e.g.
 
-```properties
+```  properties
               "config.properties"
               --------------------------------
 sftp.host=[Host Address]
@@ -780,6 +820,12 @@ sftp.port=22
 sftp.user=[Username]
 sftp.password=[SFTP Password]
 sftp.remoteDir=Uploads/
+
+```
+
+Running test that the log file was successfully uploaded
+```
+mvn test -Dtest="VerifySftpUpload#verifyUpload"
 
 ```
 
