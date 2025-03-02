@@ -787,6 +787,15 @@ mvn test -Dtest="VerifySameEnvironmentTest#verifySameEnvironment" -Denv=Developm
 
 ```
 
+e.g. Verification Output of skipped test.
+```
+Current Environment!: Production
+Excluding Environment: Production
+Skipping step 'verify_same_environment' because environment is Production
+2025-03-02 08:57:00,107 [main] WARN  org.jsmart.zerocode.core.runner.ZeroCodeMultiStepsScenarioRunnerImpl - Skipping step 'verify_same_environment' because environment is Production
+Log File Location In Property File: target/logs/zerocode-581-logs_V2.log
+Test was skipped successfully due to environment being excluded
+```
 
 Modify Output Log File Location
 ===
