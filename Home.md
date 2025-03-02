@@ -723,7 +723,7 @@ Exclude Environment from Tests
 ===
 The newly implemented feature allows each test step to include an "excludeEnvironment" property, specifying environments where the step should be skipped.  When a test runs, the system checks the current execution environment against the "excludeEnvironment" value.  If they match, that specific step in the test is bypassed.  This enhancement provides greater flexibility by allowing tests to adapt to different environments without requiring manual modifications.
 
-e.g.
+Below example showing running in Production environment, where the passed in environment also equals production (test is excluded).
 
 ```
 "{
@@ -756,7 +756,7 @@ mvn test -Dtest="VerifySameEnvironmentTest#verifySameEnvironment" -Denv=Producti
 ```
 
 
-
+Below example showing running in Production environment, where the passed in environment is Development (test is ran).
 ```
 "{
     "scenarioName": "GIVEN- this 'verify_exclude_environment' step is to be excluded, WHEN- I invoke GET, THEN- the test step WILL execute when the user passes 'Denv=Development' via command line",
