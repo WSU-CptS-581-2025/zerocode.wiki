@@ -754,6 +754,15 @@ Example running test from command line.
 mvn test -Dtest="VerifySameEnvironmentTest#verifySameEnvironment" -Denv=Production
 
 ```
+e.g. Verification Output of skipped test.
+```
+Current Environment: Production
+Excluding Environment: Production
+Skipping step 'verify_same_environment' because environment is Production
+2025-03-02 08:57:00,107 [main] WARN  org.jsmart.zerocode.core.runner.ZeroCodeMultiStepsScenarioRunnerImpl - Skipping step 'verify_same_environment' because environment is Production
+Log File Location In Property File: target/logs/zerocode-581-logs_V2.log
+<b>Test was skipped successfully due to environment being excluded</b>
+```
 
 
 Below example showing running in Production environment, where the passed in environment is Development (test is ran).
@@ -783,18 +792,15 @@ Below example showing running in Production environment, where the passed in env
 
 Example running test from command line.
 ```
-mvn test -Dtest="VerifySameEnvironmentTest#verifySameEnvironment" -Denv=Development
+mvn test -Dtest="VerifyDifferentEnvironmentTest#verifyDifferentEnvironment" -Denv=Development
 
 ```
 
-e.g. Verification Output of skipped test.
+e.g. Verification Output of non-skipped test.
 ```
-Current Environment!: Production
-Excluding Environment: Production
-Skipping step 'verify_same_environment' because environment is Production
-2025-03-02 08:57:00,107 [main] WARN  org.jsmart.zerocode.core.runner.ZeroCodeMultiStepsScenarioRunnerImpl - Skipping step 'verify_same_environment' because environment is Production
-Log File Location In Property File: target/logs/zerocode-581-logs_V2.log
-Test was skipped successfully due to environment being excluded
+Environment passed in doesn't match environment to be excluded, test ran as normal.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.547 s -- in org.jsmart.zerocode.testhelp.tests.verifyenvironment.VerifyDifferentEnvironmentTest
+
 ```
 
 Modify Output Log File Location
