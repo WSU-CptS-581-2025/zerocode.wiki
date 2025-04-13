@@ -64,7 +64,7 @@ Developer Guide
 
 CPT_S 581 Refactor
 ===
-* [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
+* Refactor 1 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
 
 
 Introduction
