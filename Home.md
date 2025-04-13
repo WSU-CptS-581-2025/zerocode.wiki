@@ -1150,51 +1150,50 @@ Refactor 5
 
 Before Refactor
 ```java
-    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
+
+
+    public static void buildAllFilesToUpload(List<String> fileFiledsList, MultipartEntityBuilder multipartEntityBuilder) {
+        fileFiledsList.forEach(fileField -> {
+            String[] fieldNameValue = fileField.split(":");
+            String fieldName = fieldNameValue[0];
+            String fileNameWithPath = fieldNameValue[1].trim();
+
+            FileBody fileBody = new FileBody(new File(getAbsPath(fileNameWithPath)));
+            multipartEntityBuilder.addPart(fieldName, fileBody);
+        });
+    }
+
+
 ```
 
 After Refactor
 ```java
-    String contentType = getContentType(headers);
+   
+   public static void buildAllFilesToUpload(List<String> fileFiledsList, MultipartEntityBuilder multipartEntityBuilder) {
+        fileFiledsList.forEach(fileField -> {
 
-    public String getContentType(Map<String, Object> headers) {
-            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+            String[] fieldNameValue = parseFieldAndPath(fileField);
+            // String[] fieldNameValue = fileField.split(":");
+            String fieldName = fieldNameValue[0];
+            String fileNameWithPath = fieldNameValue[1].trim();
+
+            FileBody fileBody = new FileBody(new File(getAbsPath(fileNameWithPath)));
+            multipartEntityBuilder.addPart(fieldName, fileBody);
+        });
+    }
+
+    private static String[] parseFieldAndPath(String fileField) {
+        String[] parts = fileField.split(":");
+        if (parts.length != 2) {
+            throw new IllegalArgumentException("Invalid file field format, expected 'fieldName:filePath'. Found: " + fileField);
         }
+        return parts;
+    }
 
 ```
 
 Tests
 ```java
-   @Test
-    public void testGetContentType_withValidHeader() {
-        BasicHttpClient client = new BasicHttpClient();
-        Map<String, Object> headers = new HashMap<>();
-        headers.put("Content-Type", "application/json");
-
-        String contentType = client.getContentType(headers);
-
-        assertEquals("application/json", contentType);
-    }
-
-    @Test
-    public void testGetContentType_withNullHeaders() {
-        BasicHttpClient client = new BasicHttpClient();
-
-        String contentType = client.getContentType(null);
-
-        assertNull(contentType);
-    }
-
-    @Test
-    public void testGetContentType_withoutContentTypeKey() {
-        BasicHttpClient client = new BasicHttpClient();
-        Map<String, Object> headers = new HashMap<>();
-        headers.put("Accept", "application/json");
-
-        String contentType = client.getContentType(headers);
-
-        assertNull(contentType);
-    }
 
 ```
 
@@ -1204,50 +1203,48 @@ Refactor 6
 
 Before Refactor
 ```java
-    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
+
+     public static void buildOtherRequestParams(Map<String, Object> fileFieldNameValueMap, MultipartEntityBuilder multipartEntityBuilder) {
+        for (Map.Entry<String, Object> entry : fileFieldNameValueMap.entrySet()) {
+            if (entry.getKey().equals(FILES_FIELD) || entry.getKey().equals(BOUNDARY_FIELD)) {
+                continue;
+            }
+            multipartEntityBuilder.addPart(entry.getKey(), new StringBody(entry.getValue().toString(), TEXT_PLAIN));
+        }
+
 ```
 
 After Refactor
 ```java
-    String contentType = getContentType(headers);
 
-    public String getContentType(Map<String, Object> headers) {
-            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+    public static void buildOtherRequestParams(Map<String, Object> fileFieldNameValueMap, MultipartEntityBuilder multipartEntityBuilder) {
+        for (Map.Entry<String, Object> entry : fileFieldNameValueMap.entrySet()) {
+            if (isReservedKey(entry.getKey())) {
+                continue;
+            }
+            multipartEntityBuilder.addPart(entry.getKey(), new StringBody(entry.getValue().toString(), TEXT_PLAIN));
         }
+    }
+
+    public static boolean isReservedKey(String key) {
+        return FILES_FIELD.equals(key) || BOUNDARY_FIELD.equals(key);
+    }
 
 ```
 
 Tests
 ```java
-   @Test
-    public void testGetContentType_withValidHeader() {
-        BasicHttpClient client = new BasicHttpClient();
-        Map<String, Object> headers = new HashMap<>();
-        headers.put("Content-Type", "application/json");
 
-        String contentType = client.getContentType(headers);
-
-        assertEquals("application/json", contentType);
+ @Test
+    public void testIsReservedKey_returnsTrueForReservedKeys() {
+        assertTrue(FileUploadUtils.isReservedKey("files"));
+        assertTrue(FileUploadUtils.isReservedKey("boundary"));
     }
 
     @Test
-    public void testGetContentType_withNullHeaders() {
-        BasicHttpClient client = new BasicHttpClient();
-
-        String contentType = client.getContentType(null);
-
-        assertNull(contentType);
-    }
-
-    @Test
-    public void testGetContentType_withoutContentTypeKey() {
-        BasicHttpClient client = new BasicHttpClient();
-        Map<String, Object> headers = new HashMap<>();
-        headers.put("Accept", "application/json");
-
-        String contentType = client.getContentType(headers);
-
-        assertNull(contentType);
+    public void testIsReservedKey_returnsFalseForNormalKeys() {
+        assertFalse(FileUploadUtils.isReservedKey("username"));
+        assertFalse(FileUploadUtils.isReservedKey("email"));
     }
 
 ```
