@@ -64,12 +64,12 @@ Developer Guide
 
 CPT_S 581 Refactor
 ===
-* Refactor 1 - [Extracted a small utility method in createRequestBuild()](#Upload-Results-To-SFTP-Location)
-* Refactor 2 - [Extracted logic from the createRequestBuild() method](#Upload-Results-To-SFTP-Location)
-* Refactor 3 - [Moved logic that builds JSON HttpEntity](#Upload-Results-To-SFTP-Location)
-* Refactor 4 - [Extracted the logic for building a URL-encoded form from a JSON string](#Upload-Results-To-SFTP-Location)
-* Refactor 5 - [Added a utility method that parses raw JSON request body into Map<String, Object>](#Upload-Results-To-SFTP-Location)
-* Refactor 6 - [Introduced a utility method, isReservedKey()](#Upload-Results-To-SFTP-Location)
+* Refactor 1 - [Extracted a small utility method in createRequestBuild()](#Refactor-1)
+* Refactor 2 - [Extracted logic from the createRequestBuild() method](#Refactor-2)
+* Refactor 3 - [Moved logic that builds JSON HttpEntity](#Refactor-3)
+* Refactor 4 - [Extracted the logic for building a URL-encoded form from a JSON string](#Refactor-4)
+* Refactor 5 - [Added a utility method that parses raw JSON request body into Map<String, Object>](#Refactor-5)
+* Refactor 6 - [Introduced a utility method, isReservedKey()](#Refactor-6)
 
 
 Introduction
@@ -880,7 +880,24 @@ SFTP session closed.
 TEST PASSED! File successfully uploaded to sftp.
 ```
 
+Refactor 1
+===
 
+
+Refactor 2
+===
+
+Refactor 3
+===
+
+Refactor 4
+===
+
+Refactor 5
+===
+
+Refactor 6
+===
 
 Python DSL
 ===
