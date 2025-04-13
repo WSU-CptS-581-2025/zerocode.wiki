@@ -65,11 +65,11 @@ Developer Guide
 CPT_S 581 Refactor
 ===
 * Refactor 1 - [Extracted a small utility method in createRequestBuild()](#Upload-Results-To-SFTP-Location)
-* Refactor 2 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
-* Refactor 3 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
-* Refactor 4 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
-* Refactor 5 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
-* Refactor 6 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
+* Refactor 2 - [Extracted logic from the createRequestBuild() method](#Upload-Results-To-SFTP-Location)
+* Refactor 3 - [Moved logic that builds JSON HttpEntity](#Upload-Results-To-SFTP-Location)
+* Refactor 4 - [Extracted the logic for building a URL-encoded form from a JSON string](#Upload-Results-To-SFTP-Location)
+* Refactor 5 - [Added a utility method that parses raw JSON request body into Map<String, Object>](#Upload-Results-To-SFTP-Location)
+* Refactor 6 - [Introduced a utility method, isReservedKey()](#Upload-Results-To-SFTP-Location)
 
 
 Introduction
