@@ -64,7 +64,12 @@ Developer Guide
 
 CPT_S 581 Refactor
 ===
-* Refactor 1 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
+* Refactor 1 - [Extracted a small utility method in createRequestBuild()] (#Upload-Results-To-SFTP-Location)
+* Refactor 2 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
+* Refactor 3 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
+* Refactor 4 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
+* Refactor 5 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
+* Refactor 6 - [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
 
 
 Introduction
