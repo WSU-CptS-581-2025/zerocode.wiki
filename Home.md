@@ -940,50 +940,66 @@ Refactor 2
 
 Before Refactor
 ```java
-    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
+
+        if(contentType!=null){
+
+            if(contentType.equals(MULTIPART_FORM_DATA)){
+
+                return createFileUploadRequestBuilder(httpUrl, methodName, reqBodyAsString);
+
+            } else if(contentType.equals(APPLICATION_FORM_URL_ENCODED)) {
+
+                return createFormUrlEncodedRequestBuilder(httpUrl, methodName, reqBodyAsString);
+            }
+            // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+            // Extension - Any other header types to be specially handled here
+            // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+            // else if(contentType.equals("OTHER-TYPES")){
+            //    Handling logic
+            // }
+        }
+
+        return createDefaultRequestBuilder(httpUrl, methodName, reqBodyAsString);
 ```
 
 After Refactor
 ```java
-    String contentType = getContentType(headers);
 
-    public String getContentType(Map<String, Object> headers) {
-            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+    return dispatchRequestBuilder(contentType, httpUrl, methodName, reqBodyAsString);
+
+
+    public RequestBuilder dispatchRequestBuilder(String contentType, String url, String method, String body) throws IOException {
+            if (MULTIPART_FORM_DATA.equals(contentType)) {
+                return createFileUploadRequestBuilder(url, method, body);
+            } else if (APPLICATION_FORM_URL_ENCODED.equals(contentType)) {
+                return createFormUrlEncodedRequestBuilder(url, method, body);
+            }
+            return createDefaultRequestBuilder(url, method, body);
         }
 
 ```
 
 Tests
 ```java
-   @Test
-    public void testGetContentType_withValidHeader() {
+
+    @Test
+    public void testDispatch_withFormUrlEncoded_returnsFormBuilder() throws Exception {
         BasicHttpClient client = new BasicHttpClient();
-        Map<String, Object> headers = new HashMap<>();
-        headers.put("Content-Type", "application/json");
+        String body = "{\"key\":\"value\"}";
+        RequestBuilder builder = client.dispatchRequestBuilder("application/x-www-form-urlencoded", "http://localhost", "POST", body);
 
-        String contentType = client.getContentType(headers);
-
-        assertEquals("application/json", contentType);
+        HttpEntity entity = builder.getEntity();
+        assertNotNull(entity);
+        assertEquals("application/x-www-form-urlencoded", builder.getFirstHeader("Content-Type").getValue());
     }
 
     @Test
-    public void testGetContentType_withNullHeaders() {
+    public void testDispatch_withMultipart_returnsMultipartBuilder() throws Exception {
         BasicHttpClient client = new BasicHttpClient();
+        String multipartBody = "{\"files\":[], \"boundary\":\"boundary123\"}";
+        RequestBuilder builder = client.dispatchRequestBuilder("multipart/form-data", "http://localhost", "POST", multipartBody);
 
-        String contentType = client.getContentType(null);
-
-        assertNull(contentType);
-    }
-
-    @Test
-    public void testGetContentType_withoutContentTypeKey() {
-        BasicHttpClient client = new BasicHttpClient();
-        Map<String, Object> headers = new HashMap<>();
-        headers.put("Accept", "application/json");
-
-        String contentType = client.getContentType(headers);
-
-        assertNull(contentType);
+        assertTrue(builder.getEntity().getContentType().getValue().contains("multipart/form-data"));
     }
 
 ```
