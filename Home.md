@@ -884,6 +884,70 @@ Refactor 1
 ===
 
 
+Before Refactor
+```
+
+```
+
+After Refactor
+```
+
+```
+
+Tests
+```
+   @Test
+    public void testGetContentType_withValidHeader() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Content-Type", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertEquals("application/json", contentType);
+    }
+
+    @Test
+    public void testGetContentType_withNullHeaders() {
+        BasicHttpClient client = new BasicHttpClient();
+
+        String contentType = client.getContentType(null);
+
+        assertNull(contentType);
+    }
+
+    @Test
+    public void testGetContentType_withoutContentTypeKey() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Accept", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertNull(contentType);
+    }
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Refactor 2
 ===
 
