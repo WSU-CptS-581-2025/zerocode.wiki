@@ -61,6 +61,12 @@ Developer Guide
 * [Modify Output Log File Location](#Modify-Output-Log-File-Location)
 * [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
 
+
+CPT_S 581 Refactor
+===
+* [Upload Results to SFTP Location](#Upload-Results-To-SFTP-Location)
+
+
 Introduction
 ===
 [Zerocode](https://github.com/authorjapps/zerocode/blob/master/README.md) helps you to design better Test Cases for your business functionalities and then maintain them easily to avoid sleepless nights. You do this simply by configuring, declaring and executing the scenario-files enabling you to completely eliminate the glue or boilerplate coding.
