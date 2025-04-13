@@ -934,39 +934,275 @@ Tests
 
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Refactor 2
 ===
+
+
+Before Refactor
+```java
+    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
+```
+
+After Refactor
+```java
+    String contentType = getContentType(headers);
+
+    public String getContentType(Map<String, Object> headers) {
+            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+        }
+
+```
+
+Tests
+```java
+   @Test
+    public void testGetContentType_withValidHeader() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Content-Type", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertEquals("application/json", contentType);
+    }
+
+    @Test
+    public void testGetContentType_withNullHeaders() {
+        BasicHttpClient client = new BasicHttpClient();
+
+        String contentType = client.getContentType(null);
+
+        assertNull(contentType);
+    }
+
+    @Test
+    public void testGetContentType_withoutContentTypeKey() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Accept", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertNull(contentType);
+    }
+
+```
 
 Refactor 3
 ===
 
+
+Before Refactor
+```java
+    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
+```
+
+After Refactor
+```java
+    String contentType = getContentType(headers);
+
+    public String getContentType(Map<String, Object> headers) {
+            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+        }
+
+```
+
+Tests
+```java
+   @Test
+    public void testGetContentType_withValidHeader() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Content-Type", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertEquals("application/json", contentType);
+    }
+
+    @Test
+    public void testGetContentType_withNullHeaders() {
+        BasicHttpClient client = new BasicHttpClient();
+
+        String contentType = client.getContentType(null);
+
+        assertNull(contentType);
+    }
+
+    @Test
+    public void testGetContentType_withoutContentTypeKey() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Accept", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertNull(contentType);
+    }
+
+```
+
 Refactor 4
 ===
+
+
+Before Refactor
+```java
+    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
+```
+
+After Refactor
+```java
+    String contentType = getContentType(headers);
+
+    public String getContentType(Map<String, Object> headers) {
+            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+        }
+
+```
+
+Tests
+```java
+   @Test
+    public void testGetContentType_withValidHeader() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Content-Type", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertEquals("application/json", contentType);
+    }
+
+    @Test
+    public void testGetContentType_withNullHeaders() {
+        BasicHttpClient client = new BasicHttpClient();
+
+        String contentType = client.getContentType(null);
+
+        assertNull(contentType);
+    }
+
+    @Test
+    public void testGetContentType_withoutContentTypeKey() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Accept", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertNull(contentType);
+    }
+
+```
 
 Refactor 5
 ===
 
+
+Before Refactor
+```java
+    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
+```
+
+After Refactor
+```java
+    String contentType = getContentType(headers);
+
+    public String getContentType(Map<String, Object> headers) {
+            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+        }
+
+```
+
+Tests
+```java
+   @Test
+    public void testGetContentType_withValidHeader() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Content-Type", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertEquals("application/json", contentType);
+    }
+
+    @Test
+    public void testGetContentType_withNullHeaders() {
+        BasicHttpClient client = new BasicHttpClient();
+
+        String contentType = client.getContentType(null);
+
+        assertNull(contentType);
+    }
+
+    @Test
+    public void testGetContentType_withoutContentTypeKey() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Accept", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertNull(contentType);
+    }
+
+```
+
+
 Refactor 6
 ===
+
+Before Refactor
+```java
+    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
+```
+
+After Refactor
+```java
+    String contentType = getContentType(headers);
+
+    public String getContentType(Map<String, Object> headers) {
+            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+        }
+
+```
+
+Tests
+```java
+   @Test
+    public void testGetContentType_withValidHeader() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Content-Type", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertEquals("application/json", contentType);
+    }
+
+    @Test
+    public void testGetContentType_withNullHeaders() {
+        BasicHttpClient client = new BasicHttpClient();
+
+        String contentType = client.getContentType(null);
+
+        assertNull(contentType);
+    }
+
+    @Test
+    public void testGetContentType_withoutContentTypeKey() {
+        BasicHttpClient client = new BasicHttpClient();
+        Map<String, Object> headers = new HashMap<>();
+        headers.put("Accept", "application/json");
+
+        String contentType = client.getContentType(headers);
+
+        assertNull(contentType);
+    }
+
+```
 
 Python DSL
 ===
