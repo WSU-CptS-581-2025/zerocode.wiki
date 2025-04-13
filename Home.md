@@ -1010,50 +1010,62 @@ Refactor 3
 
 Before Refactor
 ```java
-    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
+
+    public RequestBuilder createDefaultRequestBuilder(String httpUrl, String methodName, String reqBodyAsString) {
+        RequestBuilder requestBuilder = RequestBuilder
+                .create(methodName)
+                .setUri(httpUrl);
+
+         if (reqBodyAsString != null) {
+             HttpEntity httpEntity = EntityBuilder.create()
+                     .setContentType(APPLICATION_JSON)
+                     .setText(reqBodyAsString)
+                     .build();
+             requestBuilder.setEntity(httpEntity);
+         }
+        return requestBuilder;
+    }
 ```
 
 After Refactor
 ```java
-    String contentType = getContentType(headers);
+    public RequestBuilder createDefaultRequestBuilder(String httpUrl, String methodName, String reqBodyAsString) {
+        RequestBuilder requestBuilder = RequestBuilder
+                .create(methodName)
+                .setUri(httpUrl);
 
-    public String getContentType(Map<String, Object> headers) {
-            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+        if (reqBodyAsString != null) {
+            requestBuilder.setEntity(buildJsonEntity(reqBodyAsString));
+        }
+
+        return requestBuilder;
+    }
+
+
+    public HttpEntity buildJsonEntity(String jsonBody) {
+            return EntityBuilder.create()
+                    .setContentType(ContentType.APPLICATION_JSON)
+                    .setText(jsonBody)
+                    .build();
         }
 
 ```
 
 Tests
 ```java
-   @Test
-    public void testGetContentType_withValidHeader() {
-        BasicHttpClient client = new BasicHttpClient();
-        Map<String, Object> headers = new HashMap<>();
-        headers.put("Content-Type", "application/json");
-
-        String contentType = client.getContentType(headers);
-
-        assertEquals("application/json", contentType);
-    }
 
     @Test
-    public void testGetContentType_withNullHeaders() {
+    public void testBuildJsonEntity_createsProperEntity() throws Exception {
         BasicHttpClient client = new BasicHttpClient();
+        String jsonBody = "{\"name\":\"Ben\",\"age\":42}";
 
-        String contentType = client.getContentType(null);
+        HttpEntity entity = client.buildJsonEntity(jsonBody);
 
-        assertNull(contentType);
-    }
+        assertNotNull(entity);
+        assertEquals("application/json", ContentType.get(entity).getMimeType());
 
-    @Test
-    public void testGetContentType_withoutContentTypeKey() {
-        BasicHttpClient client = new BasicHttpClient();
-        Map<String, Object> headers = new HashMap<>();
-        headers.put("Accept", "application/json");
-
-        String contentType = client.getContentType(headers);
-
-        assertNull(contentType);
+        String content = EntityUtils.toString(entity);
+        assertTrue(content.contains("\"name\":\"Ben\""));
     }
 
 ```
@@ -1064,50 +1076,70 @@ Refactor 4
 
 Before Refactor
 ```java
-    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
+     public RequestBuilder createFormUrlEncodedRequestBuilder(String httpUrl, String methodName, String reqBodyAsString) throws IOException {
+        RequestBuilder requestBuilder = RequestBuilder
+                .create(methodName)
+                .setUri(httpUrl);
+        if (reqBodyAsString != null) {
+            Map<String, Object> reqBodyMap = HelperJsonUtils.readObjectAsMap(reqBodyAsString);
+            List<NameValuePair> reqBody = new ArrayList<>();
+             for(String key : reqBodyMap.keySet()) {
+                 reqBody.add(new BasicNameValuePair(key, reqBodyMap.get(key).toString()));
+             }
+             HttpEntity httpEntity = new UrlEncodedFormEntity(reqBody);
+             requestBuilder.setEntity(httpEntity);
+            requestBuilder.setHeader(CONTENT_TYPE, APPLICATION_FORM_URL_ENCODED);
+        }
+        return requestBuilder;
+    }
+
+
 ```
 
 After Refactor
 ```java
-    String contentType = getContentType(headers);
 
-    public String getContentType(Map<String, Object> headers) {
-            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+    public RequestBuilder createFormUrlEncodedRequestBuilder(String httpUrl, String methodName, String reqBodyAsString) throws IOException {
+        RequestBuilder requestBuilder = RequestBuilder
+                .create(methodName)
+                .setUri(httpUrl);
+        if (reqBodyAsString != null) {
+            Map<String, Object> reqBodyMap = HelperJsonUtils.readObjectAsMap(reqBodyAsString);
+            requestBuilder.setEntity(buildFormEntity(reqBodyMap));
+            requestBuilder.setHeader(CONTENT_TYPE, APPLICATION_FORM_URL_ENCODED);
         }
+        return requestBuilder;
+    }
+
+
+     public HttpEntity buildFormEntity(Map<String, Object> formParams) {
+            List<NameValuePair> nameValuePairs = new ArrayList<>();
+            for (Map.Entry<String, Object> entry : formParams.entrySet()) {
+                nameValuePairs.add(new BasicNameValuePair(entry.getKey(), entry.getValue().toString()));
+            }
+            return new UrlEncodedFormEntity(nameValuePairs, Charset.defaultCharset());
+        }      
 
 ```
 
 Tests
 ```java
+
    @Test
-    public void testGetContentType_withValidHeader() {
+    public void testBuildFormEntity_createsUrlEncodedForm() throws Exception {
         BasicHttpClient client = new BasicHttpClient();
-        Map<String, Object> headers = new HashMap<>();
-        headers.put("Content-Type", "application/json");
+        Map<String, Object> formParams = new HashMap<>();
+        formParams.put("username", "ben");
+        formParams.put("password", "12345");
 
-        String contentType = client.getContentType(headers);
+        HttpEntity entity = client.buildFormEntity(formParams);
 
-        assertEquals("application/json", contentType);
-    }
+        assertNotNull(entity);
+        assertEquals("application/x-www-form-urlencoded", ContentType.get(entity).getMimeType());
 
-    @Test
-    public void testGetContentType_withNullHeaders() {
-        BasicHttpClient client = new BasicHttpClient();
-
-        String contentType = client.getContentType(null);
-
-        assertNull(contentType);
-    }
-
-    @Test
-    public void testGetContentType_withoutContentTypeKey() {
-        BasicHttpClient client = new BasicHttpClient();
-        Map<String, Object> headers = new HashMap<>();
-        headers.put("Accept", "application/json");
-
-        String contentType = client.getContentType(headers);
-
-        assertNull(contentType);
+        String content = EntityUtils.toString(entity);
+        assertTrue(content.contains("username=ben"));
+        assertTrue(content.contains("password=12345"));
     }
 
 ```
