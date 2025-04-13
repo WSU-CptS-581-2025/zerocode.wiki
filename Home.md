@@ -895,7 +895,7 @@ After Refactor
 ```
 
 Tests
-```
+```java
    @Test
     public void testGetContentType_withValidHeader() {
         BasicHttpClient client = new BasicHttpClient();
