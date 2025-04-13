@@ -1173,7 +1173,6 @@ After Refactor
         fileFiledsList.forEach(fileField -> {
 
             String[] fieldNameValue = parseFieldAndPath(fileField);
-            // String[] fieldNameValue = fileField.split(":");
             String fieldName = fieldNameValue[0];
             String fileNameWithPath = fieldNameValue[1].trim();
 
