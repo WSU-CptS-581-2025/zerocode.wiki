@@ -885,12 +885,19 @@ Refactor 1
 
 
 Before Refactor
-```
+```java
+
+    String contentType = headers != null? (String) headers.get(CONTENT_TYPE) :null;
 
 ```
 
 After Refactor
 ```
+    String contentType = getContentType(headers);
+
+    public String getContentType(Map<String, Object> headers) {
+            return headers != null ? (String) headers.get(CONTENT_TYPE) : null;
+        }
 
 ```
 
