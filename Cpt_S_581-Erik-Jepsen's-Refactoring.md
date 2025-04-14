@@ -1,3 +1,28 @@
+# Metrics
+## Before
+### Cyclonic complexity
+* ScenarioExecutionState.java - 4
+* StepExecutionState.java - 3
+* ZeroCodeAssertionsProcessorImpl.java - 40
+* ZeroCodeExternalFileProcessorImpl.java - 16
+* ZeroCodeParameterizedProcessorImpl.java - 13
+### Test Coverage
+* Class % - 87%
+* Method % - 85%
+* Line % - 78%
+* Branch % 72%
+## After
+### Cyclomatic complexity
+* ScenarioExecutionState.java - 4
+* StepExecutionState.java - 3
+* ZeroCodeAssertionsProcessorImpl.java - 17
+* ZeroCodeExternalFileProcessorImpl.java - 16
+* ZeroCodeParameterizedProcessorImpl.java - 12
+### Test coverage
+* Class % - 87%
+* Method % - 92%
+* Line % - 85%
+* Branch % 78%
 # Code
 ## ScenarioExecutionState.java
 ### Optional&lt;StepExecutionState&gt; getExecutedState(String)
