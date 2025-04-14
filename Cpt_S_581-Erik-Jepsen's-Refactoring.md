@@ -325,7 +325,7 @@ I moved the Try/Catch statements around to encompass the whole If/Else, instead 
 ```java
     public List<Step> createFromStepFile(Step thisStep, String stepId) {
         List<Step> thisSteps = new ArrayList<>();
-        String branch;
+        String branch = "";
         try {
             if (thisStep.getStepFile() != null) {
                 branch = "A";
